@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Compromissos Imobiliários</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-badge">SI</div>
+        <div>
+          <h1>Sistema Imobiliário</h1>
+          <p>Gerenciamento de clientes, imóveis e compromissos</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <label for="email">Usuário</label>
+        <input type="email" id="email" placeholder="admin@imobiliaria.com" required />
+
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="123456" required />
+
+        <button type="submit">Entrar</button>
+        <small>Login demonstrativo: admin@imobiliaria.com / 123456</small>
+      </form>
+    </div>
+  </div>
+
+  <div id="appScreen" class="app-screen hidden">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">SI</div>
+        <div>
+          <strong>Imobiliária</strong>
+          <p>Área interna</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboardView">Dashboard</button>
+        <button class="nav-btn" data-view="clientsView">Clientes</button>
+        <button class="nav-btn" data-view="propertiesView">Imóveis</button>
+        <button class="nav-btn" data-view="appointmentsView">Compromissos</button>
+        <button class="nav-btn" data-view="calendarView">Calendário</button>
+      </nav>
+
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h2>Bem-vindo(a)</h2>
+          <p>Controle de compromissos e agenda da imobiliária</p>
+        </div>
+        <div class="user-chip">Usuário logado</div>
+      </header>
+
+      <section id="dashboardView" class="view active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total de compromissos</span>
+            <strong id="totalAppointments">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>A fazer</span>
+            <strong id="countTodo">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Em andamento</span>
+            <strong id="countProgress">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Concluídos</span>
+            <strong id="countDone">0</strong>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Kanban de compromissos</h3>
+          <p>Organizado por status e com destaque por proximidade da data</p>
+        </div>
+
+        <div id="kanbanBoard" class="kanban-board"></div>
+      </section>
+
+      <section id="clientsView" class="view">
+        <div class="section-header">
+          <h3>Cadastro de clientes</h3>
+          <p>Adicionar novos clientes da imobiliária</p>
+        </div>
+
+        <form id="clientForm" class="panel-form">
+          <input type="text" id="clientName" placeholder="Nome do cliente" required />
+          <input type="text" id="clientPhone" placeholder="Telefone" required />
+          <input type="email" id="clientEmail" placeholder="E-mail" required />
+          <button type="submit">Salvar cliente</button>
+        </form>
+
+        <div id="clientsList" class="list-grid"></div>
+      </section>
+
+      <section id="propertiesView" class="view">
+        <div class="section-header">
+          <h3>Cadastro de imóveis</h3>
+          <p>Registrar lotes, casas ou outros imóveis</p>
+        </div>
+
+        <form id="propertyForm" class="panel-form">
+          <select id="propertyType" required>
+            <option value="Lote">Lote</option>
+            <option value="Casa">Casa</option>
+            <option value="Apartamento">Apartamento</option>
+          </select>
+          <input type="text" id="propertyCode" placeholder="Código do imóvel" required />
+          <input type="text" id="propertyAddress" placeholder="Endereço" required />
+          <button type="submit">Salvar imóvel</button>
+        </form>
+
+        <div id="propertiesList" class="list-grid"></div>
+      </section>
+
+      <section id="appointmentsView" class="view">
+        <div class="section-header">
+          <h3>Agendar compromisso</h3>
+          <p>Visitas, reuniões e atendimentos</p>
+        </div>
+
+        <form id="appointmentForm" class="panel-form appointment-form">
+          <input type="text" id="appointmentTitle" placeholder="Título do compromisso" required />
+
+          <select id="appointmentClient" required></select>
+          <select id="appointmentProperty" required></select>
+
+          <input type="date" id="appointmentDate" required />
+          <input type="time" id="appointmentTime" required />
+
+          <select id="appointmentStatus" required>
+            <option value="todo">A fazer</option>
+            <option value="progress">Em andamento</option>
+            <option value="done">Concluído</option>
+          </select>
+
+          <button type="submit">Salvar compromisso</button>
+        </form>
+
+        <div id="appointmentsList" class="list-grid"></div>
+      </section>
+
+      <section id="calendarView" class="view">
+        <div class="section-header">
+          <h3>Calendário de compromissos</h3>
+          <p>Visualização da agenda por data</p>
+        </div>
+
+        <div class="calendar-box">
+          <label for="calendarDate">Selecionar data</label>
+          <input type="date" id="calendarDate" />
+          <div id="calendarList" class="calendar-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
